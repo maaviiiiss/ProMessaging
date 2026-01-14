@@ -1,0 +1,21 @@
+﻿@model ProMessaging.Models.ViewModels.CreateGroupViewModel
+
+<h3 class="mb-3">Grup Oluştur</h3>
+
+<form asp-action="CreateGroup" asp-controller="Messages" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">Grup Adı</label>
+        <input asp-for="GroupName" class="form-control" />
+        <span asp-validation-for="GroupName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2 fw-bold">Üyeler</div>
+    @await Html.PartialAsync("_MembersPartial", Model)
+
+    <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Oluştur</button>
+        <a asp-action="Index" asp-controller="Messages" class="btn btn-outline-secondary">Vazgeç</a>
+    </div>
+</form>

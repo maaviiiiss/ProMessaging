@@ -1,0 +1,25 @@
+﻿@model ProMessaging.ViewModels.LoginViewModel
+
+<h2>Giriş Yap</h2>
+
+<form asp-action="Login" method="post">
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Şifre</label>
+        <input asp-for="Password" class="form-control" />
+    </div>
+    <div class="mb-3 form-check">
+        <input asp-for="RememberMe" class="form-check-input" />
+        <label class="form-check-label">Beni hatırla</label>
+    </div>
+
+    <button class="btn btn-primary">Giriş</button>
+    <a class="btn btn-link" asp-action="Register">Kayıt Ol</a>
+
+    <div class="text-danger mt-3">
+        @Html.ValidationSummary()
+    </div>
+</form>

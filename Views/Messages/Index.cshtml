@@ -1,0 +1,55 @@
+﻿@model ProMessaging.Models.ViewModels.MessagesIndexViewModel
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header fw-bold">Kişiler</div>
+            <div class="list-group list-group-flush">
+                @foreach (var u in Model.Users)
+                {
+                    <a class="list-group-item list-group-item-action"
+                       asp-controller="Messages"
+                       asp-action="Start"
+                       asp-route-userId="@u.Id">
+                        @(u.Email ?? u.UserName ?? "Kullanıcı")
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header fw-bold">Gruplar / Sohbetler</div>
+            <div class="list-group list-group-flush">
+                @foreach (var c in Model.Conversations)
+                {
+                    var title = Model.ConversationTitles.ContainsKey(c.Id)
+                    ? Model.ConversationTitles[c.Id]
+                    : (c.IsGroup ? (c.GroupName ?? "Grup") : "Birebir Sohbet");
+
+                    <a class="list-group-item list-group-item-action"
+                       asp-controller="Messages"
+                       asp-action="Thread"
+                       asp-route-id="@c.Id">
+                        @title
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="d-flex gap-2 mb-3">
+            <a class="btn btn-primary" asp-controller="Messages" asp-action="CreateGroup">+ Grup</a>
+            <a class="btn btn-success" asp-controller="Messages" asp-action="Bulk">Toplu Mesaj</a>
+        </div>
+
+        @if (TempData["Ok"] != null)
+        {
+            <div class="alert alert-success">@TempData["Ok"]</div>
+        }
+
+        <div class="alert alert-info">
+            Sol taraftan bir sohbet seç.
+        </div>
+    </div>
+</div>

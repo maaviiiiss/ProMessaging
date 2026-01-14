@@ -1,0 +1,34 @@
+﻿@model ProMessaging.Models.ViewModels.MessagesThreadViewModel
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">@Model.Title</h3>
+    <a class="btn btn-outline-secondary" asp-action="Index" asp-controller="Messages">Geri</a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body" style="min-height:200px;">
+        @if (Model.Messages == null || Model.Messages.Count == 0)
+        {
+            <div class="alert alert-info mb-0">Henüz mesaj yok.</div>
+        }
+        else
+        {
+            <ul class="list-unstyled mb-0">
+                @foreach (var m in Model.Messages)
+                {
+                    <li class="mb-2">
+                        <div class="small text-muted">@m.SentAt</div>
+                        <div class="p-2 border rounded">@m.Text</div>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>
+
+<form asp-action="Send" asp-controller="Messages" method="post" class="d-flex gap-2">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="conversationId" value="@Model.ConversationId" />
+    <input class="form-control" name="text" placeholder="Mesaj yaz..." autocomplete="off" />
+    <button class="btn btn-primary" type="submit">Gönder</button>
+</form>
